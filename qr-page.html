@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scan to View Battery Info - 18650</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #1a5276, #2874a6);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    max-width: 380px;
+    width: 100%;
+}
+.card h1 {
+    font-size: 20px;
+    color: #1a5276;
+    margin-bottom: 6px;
+}
+.card .subtitle {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 24px;
+}
+.qr-container {
+    display: inline-block;
+    padding: 16px;
+    border: 2px solid #e8e8e8;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+.qr-container img {
+    width: 240px;
+    height: 240px;
+    display: block;
+}
+.url {
+    font-size: 12px;
+    color: #aaa;
+    word-break: break-all;
+    line-height: 1.5;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+.scan-hint {
+    font-size: 14px;
+    color: #2874a6;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+.permanent-badge {
+    display: inline-block;
+    background: #eafaf1;
+    color: #27ae60;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+}
+</style>
+</head>
+<body>
+<div class="card">
+    <h1>Battery Product Information</h1>
+    <p class="subtitle">Model: 18650 | 1500mAh / 3.7V</p>
+    <span class="permanent-badge">&#x2713; Permanent Link</span>
+    <p class="scan-hint">Scan QR Code to View</p>
+    <div class="qr-container">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeoAAAHqAQAAAADjFjCXAAAE9UlEQVR4nO1dS46kOBANB0i1BGkO0EeBG8yRRnOkvkFylDpASbAsiVSM4mND9mgWHTBKMh1v0XImPJFlniIcH7sTwQFMeIQNEHQ30E9lBN0N9FMZQXcD/VRG0N1AP5URdDfQT2UEveapS4YWUurlYwtpXFq+dk9pXPINuxFc5ce7gX4qI+hHp24gxszDpQWi+Z5g+rGyCBsC6Fb+jkfQyJ106tO9QDdTEPRnT91i5ouIvpPK7Ab3BMMnGzy1esDfmSU0xItzA/3Ut6On4mZNa913or9/EMHErnf8f5/+m8DfJQT9GlPX/vrF8LMHYsElgGYFWESAd72PYDn16Rj0qqeuIxL3qau5URdycmHVG3StpyNar/XjnUAvURH0o1M3SVzKZm34/CCA5YPEm6aRR399yseG/7lrCAtnPt0LdDMFQX+uh6XymdjWSb7EvCmv63gkF2h/KyNenBtYMb3Ng3tLsPzBC7l2NXF1HM2ywZPRMPMtssLrvloYbi//t2PQnzR1oOk3WcMNeb0mH2WZp1m6IafqZEQ3GTHrFi/ODYTaVQeWJWZJbRlhDiT4Qs4N84XdRwrVVSsbPE11MPxi9SRV3JnMzLhlTSrC1lUqGzzFw944c6Kpkt0FtnUiwpxDMdfLSgwPi8cmHiumg4jOzFyur8rKTV2qjuYHdeqCjxG2rlLZ4DE6iHpspEFDsWbZkdqd+t2DTm8v/bdj0J8fw9IWSPC6bhfIStCqNxclDqE6OAQM+tQ3XILgrjrN0jUktTFZzUlFQjSZc3j3qE1AyOYASH2oZklyvq7EC1agLeGDrfBW68gLD+sHQu10Um+6fFgK2MAWjmsTbASl8SmNHZH1QV3mx7uBfioj6McrYg0l6y/RXs4Vpv6rlMq4DtsDV2R7oOlPvlkQM+8GVkyHHKVKpcvCB3OfMhKXujWvz4+JFHzqj8egv7TqBsnNqa3LdQjVVV7X7QLZnTDxqT8eg/7KqqOSoNv6O7PupEBRksZbkycjVOcHHuDCu9Dvukcnp0U4cyLNm8tHzqHwiKERxnilH+8DOnmGoB+MJhIAiyvJzgjZo/OVaCDppftONI3tKrFGUkI384gRM+8GVkwH8ZRa7ipNJg+FV1vrZQ9bWgUY4WErlQ0eo4Ooxxo1tb/EotR8tWSEJZoo6eMhVAfPfHH4NpmTrsSw2tpUjOCuI2ALMyhsXbWywTPoxCbNDjbJuyXkPADZjyiCs/BBRXiPc07gEi/upW0dWWnfirG58aR40637pGyUHcLWwTNfHL5BDDvwLthplHIrV1lLWm7qWWId8YKvhzTMwPfBSU/HoNe9H3aFpKkSaNY0/JQ9irZRUVIqChPhHJkTeO33jpeoiM1le0R2pOZr1f9a0UxRmowpMieVygaP0WEXkWo0Kyu3stYr2ZTdMq9sWaRQXaWywdP2TYB1lTxswP7PUq0gVFepbPD0Xdj0cJRJ2Q+7SxBn0xeqq1U2eO5ZnaBdndsWf00LyzkndvbTPqWH5zzdCfQSFUG/ytQlPjVMj+lUmfVydJi0tktDOzej9NYCGi/uALBiOpiH3ZVgS5Nd2cGz36gTHvYt3jte73Qd0Hghi3B3FIVWKbYw96X/dgz6dWLYJocP/+5vMpu4JfLixbmBFdNT/O91Vb53DLoX6GYKgu4G+qmMoLuBfioj6G6gn8oIuhsvPXX/AKSuMmVvnU+nAAAAAElFTkSuQmCC" alt="QR Code">
+    </div>
+    <div class="url">https://lukang-luffy.github.io/battery-info-18650/</div>
+</div>
+</body>
+</html>
